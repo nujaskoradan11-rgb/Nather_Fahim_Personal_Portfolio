@@ -1,0 +1,1752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>T. Nather Faahim | Software Developer & Cybersecurity Specialist</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --color-bg: #000000;
+            --color-text-white: #FFFFFF;
+            --color-text-sub: #F0F0F2;
+            --color-text-muted: #A1A1AA;
+            --color-text-dim: #71717A;
+            --color-accent-red: #FF2B36;
+            --color-deep-red: #E50914;
+            --color-border-subtle: rgba(255, 43, 54, 0.22);
+            --color-border-white: rgba(255, 255, 255, 0.12);
+            --font-display: 'Bebas Neue', sans-serif;
+            --font-body: 'Montserrat', sans-serif;
+            --font-mono: 'Space Grotesk', monospace;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--color-bg);
+            color: var(--color-text-white);
+            font-family: var(--font-body);
+            overflow-x: hidden;
+            scrollbar-width: thin;
+            scrollbar-color: var(--color-accent-red) #000000;
+        }
+
+        body {
+            position: relative;
+            width: 100%;
+            min-height: 100%;
+            background-color: var(--color-bg);
+            overflow-x: hidden;
+        }
+
+        /* Subtle scrollbar */
+        html::-webkit-scrollbar {
+            width: 5px;
+        }
+        html::-webkit-scrollbar-track {
+            background: #000000;
+        }
+        html::-webkit-scrollbar-thumb {
+            background: var(--color-accent-red);
+            border-radius: 2px;
+        }
+
+        /* Fixed Background Canvas - Smooth Video Animation */
+        #animation-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            display: block;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* All content sits DIRECTLY on the background with zero blur layer */
+        .content-container {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+        }
+
+        /* ----------------------------------------------------
+           NAVIGATION HEADER
+        ---------------------------------------------------- */
+        .nav-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2.2rem 6%;
+            transition: all 0.3s ease;
+            background: transparent;
+        }
+
+        .nav-header.scrolled {
+            padding: 1.1rem 6%;
+            background: #000000;
+            border-bottom: 1px solid var(--color-border-subtle);
+        }
+
+        .nav-brand {
+            font-size: 1.15rem;
+            font-weight: 800;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            color: #FFFFFF;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            white-space: nowrap;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+        }
+
+        .nav-brand .accent {
+            color: var(--color-accent-red);
+            font-weight: 800;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2.2rem;
+        }
+
+        .nav-link {
+            color: var(--color-accent-red);
+            text-decoration: none;
+            font-size: 0.92rem;
+            font-weight: 700;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            position: relative;
+            padding: 0.25rem 0;
+            transition: color 0.2s ease, text-shadow 0.2s ease;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+        }
+
+        .nav-link:hover {
+            color: #FF5E68;
+            text-shadow: 0 0 10px rgba(255, 43, 54, 0.6);
+        }
+
+        .nav-resume-btn {
+            border: 1px solid var(--color-accent-red);
+            padding: 0.45rem 1rem;
+            border-radius: 4px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            color: #FFFFFF;
+            text-decoration: none;
+            text-transform: uppercase;
+            transition: all 0.25s ease;
+            background: transparent;
+        }
+
+        .nav-resume-btn:hover {
+            background: var(--color-accent-red);
+            color: #FFFFFF;
+            box-shadow: 0 0 15px rgba(255, 43, 54, 0.5);
+        }
+
+        /* ----------------------------------------------------
+           COMMON SECTION STYLES
+        ---------------------------------------------------- */
+        section {
+            width: 100%;
+            padding: 6.5rem 6%;
+            position: relative;
+        }
+
+        .section-tag-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.6rem;
+        }
+
+        .section-tag {
+            color: var(--color-accent-red);
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            text-shadow: 0 2px 6px rgba(0,0,0,0.8);
+        }
+
+        .section-tag-line {
+            width: 60px;
+            height: 1px;
+            background: linear-gradient(90deg, var(--color-accent-red), transparent);
+        }
+
+        .section-heading {
+            font-family: var(--font-display);
+            font-size: clamp(3.2rem, 7vw, 6.2rem);
+            line-height: 0.9;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.95);
+        }
+
+        .section-heading .white {
+            color: #FFFFFF;
+        }
+
+        .section-heading .red {
+            color: var(--color-accent-red);
+            text-shadow: 0 0 30px rgba(255, 43, 54, 0.45), 0 4px 15px rgba(0,0,0,0.9);
+        }
+
+        /* ----------------------------------------------------
+           1. HERO SECTION
+        ---------------------------------------------------- */
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 7rem 6% 4rem;
+        }
+
+        .hero-content {
+            max-width: 820px;
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: clamp(5rem, 11vw, 9.8rem);
+            font-weight: 400;
+            line-height: 0.88;
+            letter-spacing: 0.015em;
+            text-transform: uppercase;
+            margin-bottom: 1.8rem;
+            user-select: none;
+        }
+
+        .hero-title .line {
+            display: block;
+        }
+
+        .hero-title .line-white {
+            color: #FFFFFF;
+            text-shadow: 0 4px 25px rgba(0, 0, 0, 0.9);
+        }
+
+        .hero-title .line-red {
+            color: var(--color-accent-red);
+            text-shadow: 0 0 35px rgba(255, 43, 54, 0.5), 0 4px 20px rgba(0, 0, 0, 0.95);
+        }
+
+        .hero-tagline {
+            font-size: clamp(0.85rem, 1.1vw, 1.05rem);
+            font-weight: 600;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            color: var(--color-text-muted);
+            margin-bottom: 1.8rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.5rem;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.9);
+        }
+
+        .hero-tagline .dot {
+            color: var(--color-accent-red);
+            font-weight: 800;
+            text-shadow: 0 0 8px rgba(255, 43, 54, 0.7);
+        }
+
+        .hero-desc {
+            font-size: clamp(1rem, 1.2vw, 1.18rem);
+            font-weight: 400;
+            line-height: 1.8;
+            color: var(--color-text-sub);
+            max-width: 660px;
+            margin-bottom: 2.4rem;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
+        }
+
+        .hero-desc p {
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-desc strong {
+            color: #FFFFFF;
+            font-weight: 600;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 1.4rem;
+            margin-bottom: 3rem;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.85rem 1.8rem;
+            background: linear-gradient(135deg, #FF2B36 0%, #B8000F 100%);
+            color: #FFFFFF;
+            font-size: 0.88rem;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-radius: 4px;
+            box-shadow: 0 4px 20px rgba(255, 43, 54, 0.45);
+            transition: all 0.25s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(255, 43, 54, 0.7);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.85rem 1.8rem;
+            background: transparent;
+            color: #FFFFFF;
+            border: 1px solid var(--color-border-subtle);
+            font-size: 0.88rem;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: all 0.25s ease;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.9);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--color-accent-red);
+            background: rgba(255, 43, 54, 0.12);
+        }
+
+        .hero-quote {
+            font-style: italic;
+            font-size: 0.95rem;
+            color: var(--color-text-dim);
+            letter-spacing: 0.08em;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.9);
+            border-left: 2px solid var(--color-accent-red);
+            padding-left: 1rem;
+        }
+
+        /* ----------------------------------------------------
+           2. SECTION 01 // ABOUT ME
+        ---------------------------------------------------- */
+        .about-content-wrap {
+            max-width: 900px;
+        }
+
+        .about-text {
+            font-size: 1.12rem;
+            font-weight: 400;
+            line-height: 1.85;
+            color: var(--color-text-sub);
+            margin-bottom: 2.8rem;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.95);
+        }
+
+        .about-text strong {
+            color: #FFFFFF;
+            font-weight: 600;
+        }
+
+        .about-text .highlight-red {
+            color: #FF5E68;
+            font-weight: 600;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--color-border-subtle);
+        }
+
+        .stat-card {
+            border-left: 2px solid var(--color-accent-red);
+            padding-left: 1.2rem;
+        }
+
+        .stat-val {
+            font-family: var(--font-display);
+            font-size: 3.2rem;
+            line-height: 1;
+            color: var(--color-accent-red);
+            text-shadow: 0 0 15px rgba(255, 43, 54, 0.4), 0 2px 8px rgba(0,0,0,0.9);
+            margin-bottom: 0.3rem;
+        }
+
+        .stat-label {
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--color-text-muted);
+            text-shadow: 0 2px 6px rgba(0,0,0,0.8);
+        }
+
+        /* ----------------------------------------------------
+           3. SECTION 02 // FEATURED WORK (8 PROJECTS)
+        ---------------------------------------------------- */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2.5rem;
+            max-width: 1350px;
+        }
+
+        .project-card {
+            border: 1px solid var(--color-border-subtle);
+            padding: 2.4rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.3s ease;
+            position: relative;
+            background: transparent;
+        }
+
+        .project-card:hover {
+            border-color: var(--color-accent-red);
+            box-shadow: 0 10px 30px rgba(255, 43, 54, 0.15);
+            transform: translateY(-4px);
+        }
+
+        .project-card-num {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.25em;
+            color: var(--color-accent-red);
+            margin-bottom: 0.6rem;
+            text-shadow: 0 0 10px rgba(255, 43, 54, 0.5);
+            display: block;
+        }
+
+        .project-card-title {
+            font-family: var(--font-display);
+            font-size: 2.4rem;
+            line-height: 1;
+            color: #FFFFFF;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+            margin-bottom: 0.6rem;
+            text-shadow: 0 3px 12px rgba(0,0,0,0.9);
+        }
+
+        .project-card-category {
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--color-text-muted);
+            margin-bottom: 1.2rem;
+            text-shadow: 0 2px 6px rgba(0,0,0,0.9);
+            display: block;
+        }
+
+        .project-card-desc {
+            font-size: 0.95rem;
+            font-weight: 400;
+            line-height: 1.7;
+            color: var(--color-text-sub);
+            margin-bottom: 1.8rem;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.95);
+        }
+
+        .project-metrics-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.8rem;
+            padding: 1rem 0;
+            border-top: 1px dashed var(--color-border-subtle);
+            border-bottom: 1px dashed var(--color-border-subtle);
+            margin-bottom: 1.5rem;
+        }
+
+        .metric-block {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .metric-label {
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--color-accent-red);
+        }
+
+        .metric-val {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #FFFFFF;
+            margin-top: 0.2rem;
+            text-shadow: 0 2px 6px rgba(0,0,0,0.9);
+        }
+
+        .project-tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            margin-bottom: 1.8rem;
+        }
+
+        .tech-pill {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: #E4E4E7;
+            border: 1px solid var(--color-border-white);
+            padding: 0.25rem 0.65rem;
+            border-radius: 2px;
+            background: transparent;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+        }
+
+        .project-card-footer {
+            margin-top: auto;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .project-link-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: #FFFFFF;
+            text-decoration: none;
+            border-bottom: 1px solid var(--color-accent-red);
+            padding-bottom: 0.2rem;
+            transition: color 0.2s;
+            text-shadow: 0 2px 6px rgba(0,0,0,0.9);
+        }
+
+        .project-link-btn:hover {
+            color: var(--color-accent-red);
+        }
+
+        /* ----------------------------------------------------
+           4. SECTION 03 // TECH MATRIX
+        ---------------------------------------------------- */
+        .tech-matrix-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2.5rem;
+            max-width: 1350px;
+        }
+
+        .matrix-card {
+            border: 1px solid var(--color-border-subtle);
+            padding: 2.4rem;
+            position: relative;
+            background: transparent;
+            transition: all 0.3s ease;
+        }
+
+        .matrix-card:hover {
+            border-color: var(--color-accent-red);
+            transform: translateY(-3px);
+        }
+
+        .matrix-badge-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .matrix-badge {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.25em;
+            color: var(--color-accent-red);
+            text-transform: uppercase;
+        }
+
+        .matrix-stat {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            color: #FFFFFF;
+            border: 1px solid var(--color-border-white);
+            padding: 0.2rem 0.6rem;
+            text-transform: uppercase;
+        }
+
+        .matrix-title {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            line-height: 1;
+            color: #FFFFFF;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            text-shadow: 0 3px 10px rgba(0,0,0,0.9);
+        }
+
+        .matrix-desc {
+            font-size: 0.96rem;
+            font-weight: 400;
+            line-height: 1.75;
+            color: var(--color-text-sub);
+            margin-bottom: 1.8rem;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.95);
+        }
+
+        .matrix-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.55rem;
+        }
+
+        .matrix-item {
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: #FFFFFF;
+            border: 1px solid var(--color-border-white);
+            padding: 0.4rem 0.85rem;
+            background: transparent;
+            transition: border-color 0.2s;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+        }
+
+        .matrix-item:hover {
+            border-color: var(--color-accent-red);
+            color: var(--color-accent-red);
+        }
+
+        /* ----------------------------------------------------
+           5. SECTION 04 // CAREER JOURNEY
+        ---------------------------------------------------- */
+        .timeline-wrapper {
+            max-width: 950px;
+            position: relative;
+            padding-left: 2.5rem;
+            border-left: 2px solid var(--color-border-subtle);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 3.5rem;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-bullet {
+            position: absolute;
+            left: -2.5rem;
+            top: 0.2rem;
+            transform: translateX(-50%);
+            width: 14px;
+            height: 14px;
+            background: #000000;
+            border: 2px solid var(--color-accent-red);
+            box-shadow: 0 0 10px var(--color-accent-red);
+            border-radius: 50%;
+        }
+
+        .timeline-meta {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-year {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            color: var(--color-accent-red);
+            text-transform: uppercase;
+        }
+
+        .timeline-type {
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--color-text-dim);
+            border: 1px solid var(--color-border-white);
+            padding: 0.15rem 0.5rem;
+        }
+
+        .timeline-title {
+            font-family: var(--font-display);
+            font-size: 2.2rem;
+            line-height: 1;
+            color: #FFFFFF;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+            margin-bottom: 0.4rem;
+            text-shadow: 0 3px 10px rgba(0,0,0,0.9);
+        }
+
+        .timeline-org {
+            font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            color: #E4E4E7;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 6px rgba(0,0,0,0.9);
+        }
+
+        .timeline-desc {
+            font-size: 1rem;
+            font-weight: 400;
+            line-height: 1.75;
+            color: var(--color-text-sub);
+            text-shadow: 0 2px 8px rgba(0,0,0,0.95);
+        }
+
+        /* ----------------------------------------------------
+           6. SECTION 05 // CONTACT & FOOTER
+        ---------------------------------------------------- */
+        .contact-content-wrap {
+            max-width: 1100px;
+        }
+
+        .contact-status-row {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: 1px solid var(--color-border-subtle);
+            padding: 0.5rem 1.1rem;
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: #FFFFFF;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--color-accent-red);
+            box-shadow: 0 0 10px var(--color-accent-red);
+        }
+
+        .contact-desc {
+            font-size: 1.15rem;
+            font-weight: 400;
+            line-height: 1.8;
+            color: var(--color-text-sub);
+            max-width: 750px;
+            margin-bottom: 3.5rem;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.95);
+        }
+
+        .contact-channels-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .channel-card {
+            border: 1px solid var(--color-border-subtle);
+            padding: 1.8rem 2.2rem;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.25s ease;
+            background: transparent;
+        }
+
+        .channel-card:hover {
+            border-color: var(--color-accent-red);
+            box-shadow: 0 8px 25px rgba(255, 43, 54, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .channel-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.6rem;
+        }
+
+        .channel-label {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.25em;
+            color: var(--color-accent-red);
+            text-transform: uppercase;
+        }
+
+        .channel-action {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            color: var(--color-text-dim);
+            text-transform: uppercase;
+            transition: color 0.2s;
+        }
+
+        .channel-card:hover .channel-action {
+            color: #FFFFFF;
+        }
+
+        .channel-val {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #FFFFFF;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.9);
+            word-break: break-all;
+        }
+
+        .footer-line {
+            border-top: 1px solid var(--color-border-white);
+            padding-top: 2.2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--color-text-dim);
+        }
+
+        .footer-line .accent {
+            color: var(--color-accent-red);
+        }
+
+        /* ----------------------------------------------------
+           RESPONSIVE BREAKPOINTS
+        ---------------------------------------------------- */
+        @media (max-width: 1024px) {
+            .projects-grid,
+            .tech-matrix-grid,
+            .contact-channels-grid {
+                grid-template-columns: 1fr;
+            }
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-header {
+                padding: 1.4rem 5%;
+            }
+            .nav-links {
+                gap: 1.2rem;
+            }
+            .nav-link {
+                font-size: 0.82rem;
+                letter-spacing: 0.15em;
+            }
+            .nav-resume-btn {
+                display: none;
+            }
+            section {
+                padding: 5rem 5%;
+            }
+            .hero-section {
+                padding: 6.5rem 5% 3.5rem;
+            }
+            .hero-title {
+                font-size: 4.5rem;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            .footer-line {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Canvas Video Animation -->
+    <canvas id="animation-canvas"></canvas>
+
+    <!-- Fixed Header -->
+    <header class="nav-header" id="navbar">
+        <a href="#" class="nav-brand">NATHER FAAHIM<span class="accent">.T</span></a>
+        <nav class="nav-links">
+            <a href="#about" class="nav-link">ABOUT</a>
+            <a href="#work" class="nav-link">PROJECTS</a>
+            <a href="#skills" class="nav-link">SKILLS</a>
+            <a href="#experience" class="nav-link">EXPERIENCE</a>
+            <a href="#contact" class="nav-link">CONTACT</a>
+            <a href="https://natherfaahim-portfolio.netlify.app/resume.pdf" target="_blank" rel="noopener noreferrer" class="nav-resume-btn">RESUME ↗</a>
+        </nav>
+    </header>
+
+    <!-- Main Content Directly on Canvas -->
+    <div class="content-container">
+
+        <!-- HERO SECTION -->
+        <section class="hero-section" id="hero">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="line line-white">I BUILD</span>
+                    <span class="line line-red">MODERN</span>
+                    <span class="line line-red">WEB APPS.</span>
+                </h1>
+
+                <div class="hero-tagline">
+                    <span>REACT.JS DEVELOPER</span>
+                    <span class="dot">•</span>
+                    <span>FRONTEND</span>
+                    <span class="dot">•</span>
+                    <span>FULL-STACK</span>
+                </div>
+
+                <div class="hero-desc">
+                    <p>Designing and developing responsive websites, dynamic web applications, and powerful business management systems.</p>
+                    <p>Turning ideas into seamless digital experiences with <strong>React.js</strong>, <strong>Next.js</strong>, <strong>Node.js</strong>, <strong>Express.js</strong>, and <strong>MongoDB</strong>.</p>
+                </div>
+
+                <div class="hero-actions">
+                    <a href="#work" class="btn-primary">EXPLORE MY WORK ↗</a>
+                    <a href="https://natherfaahim-portfolio.netlify.app/resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-secondary">DOWNLOAD RESUME ↓</a>
+                </div>
+
+                <div class="hero-quote">
+                    “ IDEAS INTO INTERFACES. CODE INTO EXPERIENCE. ” — Nather Faahim
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 01 // ABOUT ME -->
+        <section id="about">
+            <div class="section-tag-wrapper">
+                <span class="section-tag">01 / ABOUT ME</span>
+                <div class="section-tag-line"></div>
+            </div>
+
+            <h2 class="section-heading">
+                <span class="white">I TURN IDEAS</span><br>
+                <span class="red">INTO DIGITAL</span><br>
+                <span class="red">EXPERIENCES.</span>
+            </h2>
+
+            <div class="about-content-wrap">
+                <p class="about-text">
+                    I'm <span class="highlight-red">T. Nather Faahim</span>, a Software Developer specializing in React.js and modern web development. With around one year of professional IT experience, I build responsive websites, interactive user interfaces, and full-stack business applications. My experience includes <strong>React.js</strong>, <strong>Next.js</strong>, <strong>Tailwind CSS</strong>, <strong>Node.js</strong>, <strong>Express.js</strong>, and <strong>MongoDB</strong>. I enjoy transforming complex requirements into clean, intuitive, and scalable digital solutions, from business dashboards and POS platforms to practical web applications.
+                </p>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-val">1+ YR</div>
+                        <div class="stat-label">IT Experience</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-val">REACT</div>
+                        <div class="stat-label">Frontend Development</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-val">MERN</div>
+                        <div class="stat-label">Full-Stack Stack</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-val">WEB</div>
+                        <div class="stat-label">Application Development</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 02 // FEATURED WORK -->
+        <section id="work">
+            <div class="section-tag-wrapper">
+                <span class="section-tag">02 / FEATURED WORK</span>
+                <div class="section-tag-line"></div>
+            </div>
+
+            <h2 class="section-heading">
+                <span class="white">FEATURED</span> <span class="red">PROJECTS.</span>
+            </h2>
+
+            <div class="projects-grid">
+                <!-- Project 01 -->
+                <div class="project-card">
+                    <div>
+                        <span class="project-card-num">01 // CYBERSECURITY</span>
+                        <h3 class="project-card-title">Cyber Sentinel</h3>
+                        <span class="project-card-category">ATTACK SURFACE ANALYSIS & RECON</span>
+                        <p class="project-card-desc">
+                            Full-stack cybersecurity platform for authorized reconnaissance, vulnerability assessment, and attack surface analysis. Features a React dashboard, Subfinder discovery, Nuclei vulnerability scanning, Nmap/Naabu port scanning, and real-time terminal log streaming.
+                        </p>
+                        <div class="project-metrics-row">
+                            <div class="metric-block">
+                                <span class="metric-label">RECON ENGINE</span>
+                                <span class="metric-val">Subfinder + Nuclei</span>
+                            </div>
+                            <div class="metric-block">
+                                <span class="metric-label">STREAMING</span>
+                                <span class="metric-val">Real-time Logs</span>
+                            </div>
+                            <div class="metric-block">
+                                <span class="metric-label">PIPELINE</span>
+                                <span class="metric-val">BullMQ & Redis</span>
+                            </div>
+                        </div>
+                        <div class="project-tech-tags">
+                            <span class="tech-pill">React.js</span>
+                            <span class="tech-pill">Tailwind CSS</span>
+                            <span class="tech-pill">Node.js</span>
+                            <span class="tech-pill">Express.js</span>
+                            <span class="tech-pill">MongoDB</span>
+                            <span class="tech-pill">BullMQ</span>
+                            <span class="tech-pill">Redis</span>
+                            <span class="tech-pill">Nmap</span>
+                            <span class="tech-pill">Nuclei</span>
+                        </div>
+                    </div>
+                    <div class="project-card-footer">
+                        <a href="https://github.com/Nather-faa" target="_blank" rel="noopener noreferrer" class="project-link-btn">VIEW ON GITHUB ↗</a>
+                    </div>
+                </div>
+
+                <!-- Project 02 -->
+                <div class="project-card">
+                    <div>
+                        <span class="project-card-num">02 // ENTERPRISE</span>
+                        <h3 class="project-card-title">POS & Business Suite</h3>
+                        <span class="project-card-category">RETAIL DESKTOP & WEB PLATFORM</span>
+                        <p class="project-card-desc">
+                            Retail POS application for sales, billing, inventory, products, categories, customers, and invoice management. Includes GST calculations, discounts, split payments, UPI QR payments, bill hold/resume, thermal receipt printing, RS-232 weighing-scale integration, and Electron desktop support.
+                        </p>
+                        <div class="project-metrics-row">
+                            <div class="metric-block">
+                                <span class="metric-label">HARDWARE</span>
+                                <span class="metric-val">RS-232 & Thermal</span>
+                            </div>
+                            <div class="metric-block">
+                                <span class="metric-label">PAYMENTS</span>
+                                <span class="metric-val">Split Pay & UPI QR</span>
+                            </div>
+                            <div class="metric-block">
+                                <span class="metric-label">RUNTIME</span>
+                                <span class="metric-val">Desktop & Web</span>
+                            </div>
+                        </div>
+                        <div class="project-tech-tags">
+                            <span class="tech-pill">React.js</span>
+                            <span class="tech-pill">Node.js</span>
+                            <span class="tech-pill">Express.js</span>
+                            <span class="tech-pill">MongoDB</span>
+                            <span class="tech-pill">Electron.js</span>
+                            <span class="tech-pill">Tailwind CSS</span>
+                            <span class="tech-pill">Thermal ESC/POS</span>
+                        </div>
+                    </div>
+                    <div class="project-card-footer">
+                        <a href="https://github.com/Nather-faa" target="_blank" rel="noopener noreferrer" class="project-link-btn">EXPLORE SUITE ↗</a>
+                    </div>
+                </div>
+
+                <!-- Project 03 -->
+                <div class="project-card">
+                    <div>
+                        <span class="project-card-num">03 // ETHICAL HACKING</span>
+                        <h3 class="project-card-title">AI Brute-Force Tool</h3>
+                        <span class="project-card-category">SECURITY LAB RESEARCH</span>
+                        <p class="project-card-desc">
+                            Python-based security research tool exploring predictive password generation using a 3-gram Markov model. Demonstrates multithreading, network protocols, and password-strength testing within an authorized, isolated security lab.
+                        </p>
+                        <div class="project-metrics-row">
+                            <div class="metric-block">
+                                <span class="metric-label">AI MODEL</span>
+                                <span class="metric-val">3-Gram Markov</span>
+                            </div>
+                            <div class="metric-block">
+                                <span class="metric-label">PROTOCOLS</span>
+                                <span class="metric-val">FTP, SSH, HTTP</span>
+                            </div>
+                            <div class="metric-block">
+                                <span class="metric-label">PROCESSING</span>
+                                <span class="metric-val">Multithreading</span>
+                            </div>
+                        </div>
+                        <div class="project-tech-tags">
+                            <span class="tech-pill">Python</span>
+                            <span class="tech-pill">Markov Model</span>
+                            <span class="tech-pill">Network Sockets</span>
+                            <span class="tech-pill">Multithreading</span>
+                            <span class="tech-pill">FTP / SSH / HTTP</span>
+                        </div>
+                    </div>
+                    <div class="project-card-footer">
+                        <a href="https://github.com/Nather-faa" target="_blank" rel="noopener noreferrer" class="project-link-btn">SECURITY LAB ↗</a>
+                    </div>
+                </div>
+
+                <!-- Project 04 -->
+                <div class="project-card">
+                    <div>
+                        <span class="project-card-num">04 // SECURE MERN</span>
+                        <h3 class="project-card-title">OWASP Hardened Platform</h3>
+                        <span class="project-card-category">FULL-STACK APPLICATION SECURITY</span>
+                        <p class="project-card-desc">
+                            Secure full-stack web application built around reusable React components, REST APIs, JWT authentication, and role-based access control. Focuses on input validation, XSS prevention, secure database queries, and appropriate CSRF protections.
+                        </p>
+                        <div class="project-metrics-row">
+                            <div class="metric-block">
+                                <span class="metric-label">COMPLIANCE</span>
+                                <span class="metric-val">OWASP Top 10</span>
+                            </div>
+                            <div class="metric-block">
+                                <span class="metric-label">SECURITY</span>
+                                <span class="metric-val">JWT RBAC</span>
+                            </div>
+                            <div class="metric-block">
+                                <span class="metric-label">STACK</span>
+                                <span class="metric-val">MERN Stack</span>
+                            </div>
+                        </div>
+                        <div class="project-tech-tags">
+                            <span class="tech-pill">React.js</span>
+                            <span class="tech-pill">Tailwind CSS</span>
+                            <span class="tech-pill">Node.js</span>
+                            <span class="tech-pill">Express.js</span>
+                            <span class="tech-pill">MongoDB</span>
+                            <span class="tech-pill">JWT Auth</span>
+                            <span class="tech-pill">Git / GitHub</span>
+                        </div>
+                    </div>
+                    <div class="project-card-footer">
+                        <a href="https://github.com/Nather-faa" target="_blank" rel="noopener noreferrer" class="project-link-btn">SOURCE CODE ↗</a>
+                    </div>
+                </div>
+
+                <!-- Project 05 -->
+                <div class="project-card">
+                    <div>
+                        <span class="project-card-num">05 // RETAIL</span>
+                        <h3 class="project-card-title">MobileShop POS</h3>
+                        <span class="project-card-category">MOBILE STORE MANAGEMENT</span>
+                        <p class="project-card-desc">
+                            Mobile shop management system designed to organize product catalogs, customer records, sales transactions, billing, invoices, and inventory. Built to simplify everyday retail workflows through a clear, responsive interface.
+                        </p>
+                        <div class="project-metrics-row">
+                            <div class="metric-block">
+                                <span class="metric-label">BUSINESS</span>
+                                <span class="metric-val">Mobile Retail</span>
+                            </div>
+                            <div class="metric-block">
+                                <span class="metric-label">WORKFLOW</span>
+                                <span class="metric-val">Sales & Billing</span>
+                            </div>
+                            <div class="metric-block">
+                                <span class="metric-label">INVENTORY</span>
+                                <span class="metric-val">Product Tracking</span>
+                            </div>
+                        </div>
+                        <div class="project-tech-tags">
+                            <span class="tech-pill">React.js</span>
+                            <span class="tech-pill">JavaScript</span>
+                            <span class="tech-pill">Tailwind CSS</span>
+                            <span class="tech-pill">Node.js</span>
+                            <span class="tech-pill">Express.js</span>
+                            <span class="tech-pill">MongoDB</span>
+                            <span class="tech-pill">REST API</span>
+                        </div>
+                    </div>
+                    <div class="project-card-footer">
+                        <a href="https://github.com/Nather-faa/MobileShop-POS" target="_blank" rel="noopener noreferrer" class="project-link-btn">GITHUB REPO ↗</a>
+                    </div>
+                </div>
+
+                <!-- Project 06 -->
+                <div class="project-card">
+                    <div>
+                        <span class="project-card-num">06 // BOOKING</span>
+                        <h3 class="project-card-title">Dance Studio Management</h3>
+                        <span class="project-card-category">BUSINESS & CLASS MANAGEMENT</span>
+                        <p class="project-card-desc">
+                            Web application concept for managing a dance studio, including class schedules, student information, instructor details, registrations, and booking workflows. Designed to help organize studio operations through an accessible management interface.
+                        </p>
+                        <div class="project-metrics-row">
+                            <div class="metric-block">
+                                <span class="metric-label">MANAGEMENT</span>
+                                <span class="metric-val">Students & Staff</span>
+                            </div>
+                            <div class="metric-block">
+                                <span class="metric-label">SCHEDULING</span>
+                                <span class="metric-val">Class Organisation</span>
+                            </div>
+                            <div class="metric-block">
+                                <span class="metric-label">WORKFLOW</span>
+                                <span class="metric-val">Registration</span>
+                            </div>
+                        </div>
+                        <div class="project-tech-tags">
+                            <span class="tech-pill">React.js</span>
+                            <span class="tech-pill">JavaScript</span>
+                            <span class="tech-pill">Tailwind CSS</span>
+                            <span class="tech-pill">Node.js</span>
+                            <span class="tech-pill">Express.js</span>
+                            <span class="tech-pill">MongoDB</span>
+                        </div>
+                    </div>
+                    <div class="project-card-footer">
+                        <a href="https://github.com/Nather-faa" target="_blank" rel="noopener noreferrer" class="project-link-btn">PROJECT OVERVIEW ↗</a>
+                    </div>
+                </div>
+
+                <!-- Project 07 -->
+                <div class="project-card">
+                    <div>
+                        <span class="project-card-num">07 // HEALTHCARE</span>
+                        <h3 class="project-card-title">Doctor Booking Admin</h3>
+                        <span class="project-card-category">APPOINTMENT MANAGEMENT</span>
+                        <p class="project-card-desc">
+                            Healthcare administration interface for managing doctor profiles, appointment bookings, patient records, schedules, and booking status. Designed to make appointment administration and daily healthcare workflows easier to manage.
+                        </p>
+                        <div class="project-metrics-row">
+                            <div class="metric-block">
+                                <span class="metric-label">ADMIN</span>
+                                <span class="metric-val">Doctor Management</span>
+                            </div>
+                            <div class="metric-block">
+                                <span class="metric-label">BOOKING</span>
+                                <span class="metric-val">Appointment Tracking</span>
+                            </div>
+                            <div class="metric-block">
+                                <span class="metric-label">BACKEND</span>
+                                <span class="metric-val">Firebase / Firestore</span>
+                            </div>
+                        </div>
+                        <div class="project-tech-tags">
+                            <span class="tech-pill">React.js</span>
+                            <span class="tech-pill">JavaScript</span>
+                            <span class="tech-pill">Firebase</span>
+                            <span class="tech-pill">Tailwind CSS</span>
+                            <span class="tech-pill">Firestore Auth</span>
+                        </div>
+                    </div>
+                    <div class="project-card-footer">
+                        <a href="https://github.com/Nather-faa" target="_blank" rel="noopener noreferrer" class="project-link-btn">ADMIN INTERFACE ↗</a>
+                    </div>
+                </div>
+
+                <!-- Project 08 -->
+                <div class="project-card">
+                    <div>
+                        <span class="project-card-num">08 // FINTECH</span>
+                        <h3 class="project-card-title">Merchant Management Portal</h3>
+                        <span class="project-card-category">MERCHANT OPERATIONS</span>
+                        <p class="project-card-desc">
+                            Merchant portal concept for managing business profiles, transaction information, account details, and operational dashboards. Focuses on reusable UI components, clear data presentation, and streamlined merchant administration workflows.
+                        </p>
+                        <div class="project-metrics-row">
+                            <div class="metric-block">
+                                <span class="metric-label">PORTAL</span>
+                                <span class="metric-val">Merchant Dashboard</span>
+                            </div>
+                            <div class="metric-block">
+                                <span class="metric-label">OPERATIONS</span>
+                                <span class="metric-val">Administration</span>
+                            </div>
+                            <div class="metric-block">
+                                <span class="metric-label">UI</span>
+                                <span class="metric-val">Reusable Components</span>
+                            </div>
+                        </div>
+                        <div class="project-tech-tags">
+                            <span class="tech-pill">React.js</span>
+                            <span class="tech-pill">Next.js</span>
+                            <span class="tech-pill">Tailwind CSS</span>
+                            <span class="tech-pill">Node.js</span>
+                            <span class="tech-pill">Express.js</span>
+                            <span class="tech-pill">MongoDB</span>
+                        </div>
+                    </div>
+                    <div class="project-card-footer">
+                        <a href="https://github.com/Nather-faa" target="_blank" rel="noopener noreferrer" class="project-link-btn">MERCHANT PORTAL ↗</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 03 // TECH MATRIX -->
+        <section id="skills">
+            <div class="section-tag-wrapper">
+                <span class="section-tag">03 // TECH MATRIX</span>
+                <div class="section-tag-line"></div>
+            </div>
+
+            <h2 class="section-heading">
+                <span class="white">SKILLS &</span> <span class="red">CAPABILITIES.</span>
+            </h2>
+
+            <div class="tech-matrix-grid">
+                <!-- Matrix 1 -->
+                <div class="matrix-card">
+                    <div class="matrix-badge-row">
+                        <span class="matrix-badge">SOFTWARE ENGINEERING</span>
+                        <span class="matrix-stat">MERN STACK</span>
+                    </div>
+                    <h3 class="matrix-title">Full-Stack Development</h3>
+                    <p class="matrix-desc">
+                        Building responsive, production-oriented web applications with reusable React components, scalable Node.js APIs, MongoDB data models, authentication workflows, and modern frontend architecture.
+                    </p>
+                    <div class="matrix-items">
+                        <span class="matrix-item">React.js</span>
+                        <span class="matrix-item">Next.js</span>
+                        <span class="matrix-item">TypeScript</span>
+                        <span class="matrix-item">JavaScript</span>
+                        <span class="matrix-item">Tailwind CSS</span>
+                        <span class="matrix-item">Node.js</span>
+                        <span class="matrix-item">Express.js</span>
+                        <span class="matrix-item">MongoDB</span>
+                        <span class="matrix-item">REST APIs</span>
+                        <span class="matrix-item">Git / GitHub</span>
+                    </div>
+                </div>
+
+                <!-- Matrix 2 -->
+                <div class="matrix-card">
+                    <div class="matrix-badge-row">
+                        <span class="matrix-badge">THREAT DETECTION</span>
+                        <span class="matrix-stat">BLUE TEAM</span>
+                    </div>
+                    <h3 class="matrix-title">Cybersecurity & SOC</h3>
+                    <p class="matrix-desc">
+                        Developing practical blue-team skills in security monitoring, log analysis, network traffic inspection, vulnerability assessment, incident triage, and application security fundamentals.
+                    </p>
+                    <div class="matrix-items">
+                        <span class="matrix-item">SIEM</span>
+                        <span class="matrix-item">Splunk</span>
+                        <span class="matrix-item">Microsoft Sentinel</span>
+                        <span class="matrix-item">Wireshark</span>
+                        <span class="matrix-item">Nmap</span>
+                        <span class="matrix-item">Nessus</span>
+                        <span class="matrix-item">Linux</span>
+                        <span class="matrix-item">TCP/IP</span>
+                        <span class="matrix-item">IDS / IPS</span>
+                        <span class="matrix-item">OWASP Top 10</span>
+                    </div>
+                </div>
+
+                <!-- Matrix 3 -->
+                <div class="matrix-card">
+                    <div class="matrix-badge-row">
+                        <span class="matrix-badge">INCIDENT INVESTIGATION</span>
+                        <span class="matrix-stat">DFIR TOOLKIT</span>
+                    </div>
+                    <h3 class="matrix-title">Digital Forensics & DFIR</h3>
+                    <p class="matrix-desc">
+                        Exploring digital evidence acquisition, forensic artifact examination, timeline reconstruction, incident investigation, and evidence integrity using established forensic workflows.
+                    </p>
+                    <div class="matrix-items">
+                        <span class="matrix-item">FTK Imager</span>
+                        <span class="matrix-item">Autopsy</span>
+                        <span class="matrix-item">Memory Forensics</span>
+                        <span class="matrix-item">Disk Imaging</span>
+                        <span class="matrix-item">Artifact Analysis</span>
+                        <span class="matrix-item">Timeline Analysis</span>
+                        <span class="matrix-item">Evidence Handling</span>
+                        <span class="matrix-item">Incident Response</span>
+                    </div>
+                </div>
+
+                <!-- Matrix 4 -->
+                <div class="matrix-card">
+                    <div class="matrix-badge-row">
+                        <span class="matrix-badge">SERVER-SIDE ENGINEERING</span>
+                        <span class="matrix-stat">API & DATABASES</span>
+                    </div>
+                    <h3 class="matrix-title">Backend & Databases</h3>
+                    <p class="matrix-desc">
+                        Building backend services and database-driven applications using Node.js, Express.js, and MongoDB. Experienced in REST API integration, CRUD operations, data modeling, and connecting frontend applications with backend services.
+                    </p>
+                    <div class="matrix-items">
+                        <span class="matrix-item">Node.js</span>
+                        <span class="matrix-item">Express.js</span>
+                        <span class="matrix-item">MongoDB</span>
+                        <span class="matrix-item">Mongoose</span>
+                        <span class="matrix-item">REST APIs</span>
+                        <span class="matrix-item">CRUD Operations</span>
+                        <span class="matrix-item">API Integration</span>
+                        <span class="matrix-item">Authentication</span>
+                        <span class="matrix-item">Git / GitHub</span>
+                        <span class="matrix-item">Postman</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 04 // CAREER JOURNEY -->
+        <section id="experience">
+            <div class="section-tag-wrapper">
+                <span class="section-tag">04 / CAREER JOURNEY</span>
+                <div class="section-tag-line"></div>
+            </div>
+
+            <h2 class="section-heading">
+                <span class="white">EXPERIENCE &</span> <span class="red">EDUCATION.</span>
+            </h2>
+
+            <div class="timeline-wrapper">
+                <!-- Timeline 1 -->
+                <div class="timeline-item">
+                    <div class="timeline-bullet"></div>
+                    <div class="timeline-meta">
+                        <span class="timeline-year">JUN 2025 – MAY 2026</span>
+                        <span class="timeline-type">EXPERIENCE</span>
+                    </div>
+                    <h3 class="timeline-title">Software Developer</h3>
+                    <div class="timeline-org">FRAYMO TECHNOLOGIES</div>
+                    <p class="timeline-desc">
+                        Developed business-oriented web applications using React.js, Tailwind CSS, Node.js, Express.js, and MongoDB. Worked on reusable UI components, REST API integration, database-driven features, and application workflows, including billing and business management functionality.
+                    </p>
+                </div>
+
+                <!-- Timeline 2 -->
+                <div class="timeline-item">
+                    <div class="timeline-bullet"></div>
+                    <div class="timeline-meta">
+                        <span class="timeline-year">FEB 2025 – MAY 2025</span>
+                        <span class="timeline-type">EXPERIENCE</span>
+                    </div>
+                    <h3 class="timeline-title">Frontend Developer Intern</h3>
+                    <div class="timeline-org">FRAYMO TECHNOLOGIES</div>
+                    <p class="timeline-desc">
+                        Built responsive user interfaces using React.js and Tailwind CSS. Integrated REST APIs, implemented interactive components with React Hooks, and collaborated on frontend features to improve usability and consistency across application screens.
+                    </p>
+                </div>
+
+                <!-- Timeline 3 -->
+                <div class="timeline-item">
+                    <div class="timeline-bullet"></div>
+                    <div class="timeline-meta">
+                        <span class="timeline-year">2022 – 2025</span>
+                        <span class="timeline-type">EDUCATION</span>
+                    </div>
+                    <h3 class="timeline-title">BCA — Cloud Technology & Information Security</h3>
+                    <div class="timeline-org">VELS UNIVERSITY · CGPA 8.2</div>
+                    <p class="timeline-desc">
+                        Completed undergraduate studies with a focus on computing, cloud technology, networking, and information security. Developed an academic foundation for software engineering, cybersecurity fundamentals, and digital investigation concepts.
+                    </p>
+                </div>
+
+                <!-- Timeline 4 -->
+                <div class="timeline-item">
+                    <div class="timeline-bullet"></div>
+                    <div class="timeline-meta">
+                        <span class="timeline-year">CREDENTIALS</span>
+                        <span class="timeline-type">CERTIFICATION</span>
+                    </div>
+                    <h3 class="timeline-title">Cybersecurity & Ethical Hacking</h3>
+                    <div class="timeline-org">GUVI</div>
+                    <p class="timeline-desc">
+                        Cybersecurity-related training and certifications supporting continued learning in ethical hacking, application security, mobile security, and threat defense. Refer to individual certificates for exact course titles and credentials earned.
+                    </p>
+                </div>
+
+                <!-- Timeline 5 -->
+                <div class="timeline-item">
+                    <div class="timeline-bullet"></div>
+                    <div class="timeline-meta">
+                        <span class="timeline-year">2020 – 2022</span>
+                        <span class="timeline-type">EDUCATION</span>
+                    </div>
+                    <h3 class="timeline-title">Higher Secondary Education</h3>
+                    <div class="timeline-org">ANJUMAN</div>
+                    <p class="timeline-desc">
+                        Completed higher secondary education, building foundational analytical, problem-solving, and academic skills before progressing to undergraduate studies in computing.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 05 // CONTACT & FOOTER -->
+        <section id="contact">
+            <div class="section-tag-wrapper">
+                <span class="section-tag">05 / CONTACT</span>
+                <div class="section-tag-line"></div>
+            </div>
+
+            <h2 class="section-heading">
+                <span class="white">LET'S BUILD</span><br>
+                <span class="red">SOMETHING SECURE.</span>
+            </h2>
+
+            <div class="contact-content-wrap">
+                <div class="contact-status-row">
+                    <div class="status-badge">
+                        <span class="status-dot"></span>
+                        <span>OPEN TO OPPORTUNITIES</span>
+                    </div>
+                    <div class="status-badge">
+                        <span>DUBAI, UAE</span>
+                    </div>
+                </div>
+
+                <p class="contact-desc">
+                    Software developer with an interest in cybersecurity, application security, and digital forensics. Open to suitable software development and entry-level cybersecurity opportunities across Dubai and the UAE.
+                </p>
+
+                <div class="contact-channels-grid">
+                    <a href="mailto:natherfaahim26@gmail.com" class="channel-card">
+                        <div class="channel-top">
+                            <span class="channel-label">EMAIL</span>
+                            <span class="channel-action">SEND EMAIL ↗</span>
+                        </div>
+                        <span class="channel-val">natherfaahim26@gmail.com</span>
+                    </a>
+
+                    <a href="tel:+9710547633212" class="channel-card">
+                        <div class="channel-top">
+                            <span class="channel-label">PHONE</span>
+                            <span class="channel-action">CALL DIRECTLY ↗</span>
+                        </div>
+                        <span class="channel-val">+971 0547633212</span>
+                    </a>
+
+                    <a href="https://github.com/Nather-faa" target="_blank" rel="noopener noreferrer" class="channel-card">
+                        <div class="channel-top">
+                            <span class="channel-label">GITHUB</span>
+                            <span class="channel-action">VIEW PROJECTS ↗</span>
+                        </div>
+                        <span class="channel-val">github.com/Nather-faa</span>
+                    </a>
+
+                    <a href="http://www.linkedin.com/in/nather-faahim-163631288" target="_blank" rel="noopener noreferrer" class="channel-card">
+                        <div class="channel-top">
+                            <span class="channel-label">LINKEDIN</span>
+                            <span class="channel-action">CONNECT ↗</span>
+                        </div>
+                        <span class="channel-val">linkedin.com/in/nather-faahim</span>
+                    </a>
+                </div>
+
+                <footer class="footer-line">
+                    <div>
+                        <span>LOCATION // MIRDIF, DUBAI, UAE</span> · 
+                        <span>SOFTWARE DEVELOPMENT // CYBERSECURITY</span>
+                    </div>
+                    <div>
+                        <span>© 2026 NATHER FAAHIM<span class="accent">.T</span> · EDITION 2026</span>
+                    </div>
+                </footer>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Smooth Canvas Animation Script -->
+    <script>
+        (function() {
+            const TOTAL_FRAMES = 118;
+            const canvas = document.getElementById('animation-canvas');
+            const ctx = canvas.getContext('2d', { alpha: false });
+            const navbar = document.getElementById('navbar');
+
+            const images = new Array(TOTAL_FRAMES);
+            let framesLoaded = 0;
+            let lastRenderedIndex = -1;
+            let isRunning = false;
+
+            function getFrameUrl(index) {
+                const frameNumber = String(index + 1).padStart(3, '0');
+                return `frames/ezgif-frame-${frameNumber}.jpg`;
+            }
+
+            function getScrollProgress() {
+                const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+                if (maxScroll <= 0) return 0;
+                return Math.max(0, Math.min(1, window.scrollY / maxScroll));
+            }
+
+            let initialProgress = getScrollProgress();
+            let currentProgress = initialProgress;
+            let targetProgress = initialProgress;
+
+            function drawCover(img) {
+                if (!img || !img.complete || img.naturalWidth === 0) return;
+
+                const cw = canvas.width;
+                const ch = canvas.height;
+                const iw = img.naturalWidth;
+                const ih = img.naturalHeight;
+
+                const scale = Math.max(cw / iw, ch / ih);
+                const rw = Math.round(iw * scale);
+                const rh = Math.round(ih * scale);
+                const rx = Math.round((cw - rw) * 0.5);
+                const ry = Math.round((ch - rh) * 0.5);
+
+                ctx.imageSmoothingEnabled = true;
+                ctx.imageSmoothingQuality = 'high';
+                ctx.drawImage(img, rx, ry, rw, rh);
+            }
+
+            function getNearestAvailableFrame(index) {
+                if (images[index] && images[index].complete && images[index].naturalWidth > 0) {
+                    return images[index];
+                }
+                for (let offset = 1; offset < TOTAL_FRAMES; offset++) {
+                    const prev = index - offset;
+                    if (prev >= 0 && images[prev] && images[prev].complete && images[prev].naturalWidth > 0) {
+                        return images[prev];
+                    }
+                    const next = index + offset;
+                    if (next < TOTAL_FRAMES && images[next] && images[next].complete && images[next].naturalWidth > 0) {
+                        return images[next];
+                    }
+                }
+                return null;
+            }
+
+            function renderFrame(index) {
+                const img = getNearestAvailableFrame(index);
+                if (img) {
+                    drawCover(img);
+                    lastRenderedIndex = index;
+                }
+            }
+
+            function resizeCanvas() {
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                const w = window.innerWidth;
+                const h = window.innerHeight;
+
+                canvas.width = Math.round(w * dpr);
+                canvas.height = Math.round(h * dpr);
+
+                const frameToDraw = lastRenderedIndex >= 0 ? lastRenderedIndex : Math.round(currentProgress * (TOTAL_FRAMES - 1));
+                renderFrame(frameToDraw);
+            }
+
+            function onScroll() {
+                targetProgress = getScrollProgress();
+
+                // Sticky nav bottom border on scroll
+                if (window.scrollY > 40) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+
+                if (!isRunning) {
+                    isRunning = true;
+                    requestAnimationFrame(animationLoop);
+                }
+            }
+
+            function animationLoop() {
+                const LERP_FACTOR = 0.08;
+                const diff = targetProgress - currentProgress;
+
+                if (Math.abs(diff) > 0.00005) {
+                    currentProgress += diff * LERP_FACTOR;
+                } else {
+                    currentProgress = targetProgress;
+                }
+
+                const frameIndex = Math.min(
+                    TOTAL_FRAMES - 1,
+                    Math.max(0, Math.round(currentProgress * (TOTAL_FRAMES - 1)))
+                );
+
+                if (frameIndex !== lastRenderedIndex) {
+                    renderFrame(frameIndex);
+                }
+
+                if (Math.abs(targetProgress - currentProgress) <= 0.00005 && frameIndex === lastRenderedIndex) {
+                    currentProgress = targetProgress;
+                    isRunning = false;
+                } else {
+                    requestAnimationFrame(animationLoop);
+                }
+            }
+
+            function preloadImages() {
+                for (let i = 0; i < TOTAL_FRAMES; i++) {
+                    const img = new Image();
+                    img.src = getFrameUrl(i);
+
+                    const onReady = () => {
+                        framesLoaded++;
+                        const startingIndex = Math.round(currentProgress * (TOTAL_FRAMES - 1));
+                        if (i === startingIndex || (lastRenderedIndex === -1 && i === 0)) {
+                            renderFrame(i);
+                        }
+                    };
+
+                    if (typeof img.decode === 'function') {
+                        img.decode().then(onReady).catch(() => {
+                            if (img.complete) onReady();
+                            else img.onload = onReady;
+                        });
+                    } else {
+                        img.onload = onReady;
+                    }
+
+                    images[i] = img;
+                }
+            }
+
+            window.addEventListener('resize', resizeCanvas, { passive: true });
+            window.addEventListener('scroll', onScroll, { passive: true });
+
+            resizeCanvas();
+            preloadImages();
+            onScroll();
+        })();
+    </script>
+</body>
+</html>
